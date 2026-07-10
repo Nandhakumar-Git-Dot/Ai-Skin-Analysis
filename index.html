@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DermaAI - Advanced AI Skin Analysis Portal</title>
+  <meta name="description" content="Get instant, advanced AI skin health assessments and personalized skincare recommendations using image vision models.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="brand">
+      <i class="fa-solid fa-heart-pulse brand-icon"></i>
+      <span class="brand-name">LifeGuard AI</span>
+    </div>
+    <div class="header-actions">
+      <div id="api-mode-badge" class="mode-badge">
+        <i class="fa-solid fa-circle-nodes"></i>
+        <span id="badge-text">Simulation Mode</span>
+      </div>
+      <button id="btn-settings-toggle" class="btn-icon" title="API Settings" aria-label="Settings">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+      <button id="btn-reset-app" class="btn-icon" title="Reset Local Data" aria-label="Reset Application">
+        <i class="fa-solid fa-arrows-rotate"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Portal Layout -->
+  <main class="main-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <ul class="nav-links">
+        <li class="nav-item active" data-target="dashboard-section">
+          <a href="#dashboard">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="scan-section">
+          <a href="#scan">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>Skin Scanner</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="report-section">
+          <a href="#report">
+            <i class="fa-solid fa-file-medical"></i>
+            <span>Report Analyzer</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="advisor-section">
+          <a href="#advisor">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Skincare Advisor</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="consultation-section">
+          <a href="#consultation">
+            <i class="fa-solid fa-user-doctor"></i>
+            <span>Telehealth & GPS</span>
+          </a>
+        </li>
+        <li class="nav-item" data-target="history-section">
+          <a href="#history">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>History & Trends</span>
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-disclaimer">
+        <strong>Disclaimer:</strong> This application is for educational and screening purposes only. It is not a clinical diagnosis. Always seek professional advice.
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <div class="content-view">
+
+      <!-- ================= SECTION 0: HEALTH DASHBOARD ================= -->
+      <section id="dashboard-section" class="view-section active">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">AI Health Dashboard</h1>
+            <p class="view-subtitle">A holistic view of your skin scans, medical reports, and wellness timeline</p>
+          </div>
+          <div class="quick-health-score" style="display: flex; gap: 1rem; align-items: center;">
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">Overall Health Score:</span>
+            <div class="score-badge-flat good" id="dash-overall-score-badge">--</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Widgets Grid -->
+        <div class="grid-3" style="margin-bottom: 1.5rem;">
+          <!-- Card 1: Overall Health Summary -->
+          <div class="glass-card dash-metric-card">
+            <h3><i class="fa-solid fa-gauge-simple-high" style="color: var(--accent-cyan);"></i> Overall Health</h3>
+            <div class="metric-container" style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem;">
+              <div>
+                <h2 id="dash-overall-score-txt" style="font-size: 2.5rem; font-weight: 800; color: var(--accent-cyan);">--</h2>
+                <p id="dash-overall-status" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">No data logged</p>
+              </div>
+              <div class="mini-chart-sparkline" id="dash-sparkline-overall">
+                <!-- SVG Sparkline Injected -->
+              </div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--glass-border); padding-top: 0.75rem; margin-top: 1rem;">
+              Combines visual skin checks & lab report indices.
+            </div>
+          </div>
+
+          <!-- Card 2: Skin Health Status -->
+          <div class="glass-card dash-metric-card">
+            <h3><i class="fa-solid fa-shield-virus" style="color: var(--accent-purple);"></i> Skin Scanner</h3>
+            <div class="metric-container" style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem;">
+              <div>
+                <h2 id="dash-skin-score-txt" style="font-size: 2.5rem; font-weight: 800; color: var(--accent-purple);">--</h2>
+                <p id="dash-skin-status" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">No scans recorded</p>
+              </div>
+              <div class="mini-chart-sparkline" id="dash-sparkline-skin">
+                <!-- SVG Sparkline Injected -->
+              </div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--glass-border); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between;">
+              <span id="dash-skin-scan-count">0 Scans logged</span>
+              <a href="#scan" onclick="updateView('scan-section')" style="color: var(--accent-cyan); text-decoration: none;">New Scan &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Card 3: Report Analyzer Status -->
+          <div class="glass-card dash-metric-card">
+            <h3><i class="fa-solid fa-file-prescription" style="color: var(--accent-green);"></i> Report Health</h3>
+            <div class="metric-container" style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem;">
+              <div>
+                <h2 id="dash-report-score-txt" style="font-size: 2.5rem; font-weight: 800; color: var(--accent-green);">--</h2>
+                <p id="dash-report-status" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">No reports uploaded</p>
+              </div>
+              <div class="mini-chart-sparkline" id="dash-sparkline-reports">
+                <!-- SVG Sparkline Injected -->
+              </div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--glass-border); padding-top: 0.75rem; margin-top: 1rem; display: flex; justify-content: space-between;">
+              <span id="dash-report-count">0 Reports logged</span>
+              <a href="#report" onclick="updateView('report-section')" style="color: var(--accent-cyan); text-decoration: none;">Upload &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Middle Grid -->
+        <div class="grid-2">
+          <!-- Left: Medicine Reminders -->
+          <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                <h3 style="margin-bottom: 0;"><i class="fa-solid fa-pills" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Medication Reminders</h3>
+                <span class="severity-tag mild" id="pill-today-count" style="font-size: 0.75rem;">0 Pending Today</span>
+              </div>
+              
+              <!-- Reminders List -->
+              <div class="reminders-list-container" id="reminders-list" style="margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; max-height: 220px; overflow-y: auto;">
+                <!-- list of active reminders -->
+              </div>
+            </div>
+
+            <!-- Add Reminder Form -->
+            <div style="border-top: 1px solid var(--glass-border); padding-top: 1rem; margin-top: 1rem;">
+              <h4 style="font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--text-secondary);">Add New Reminder</h4>
+              <div style="display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.5rem; align-items: center;">
+                <input type="text" id="remind-med-name" class="form-control" style="padding: 0.5rem; font-size: 0.85rem;" placeholder="Medication (e.g. Salicylic Acid)">
+                <input type="text" id="remind-med-dosage" class="form-control" style="padding: 0.5rem; font-size: 0.85rem;" placeholder="Dose (e.g. Apply Once)">
+                <input type="time" id="remind-med-time" class="form-control" style="padding: 0.5rem; font-size: 0.85rem;" value="08:00">
+                <button id="btn-add-reminder" class="btn btn-primary btn-sm" style="height: 34px;"><i class="fa-solid fa-plus"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Doctor Visits & Consultations -->
+          <div class="glass-card">
+            <h3><i class="fa-solid fa-calendar-days" style="color: var(--accent-purple); margin-right: 0.5rem;"></i> Upcoming Appointments</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">Your active bookings and dermatologist screening records.</p>
+            
+            <div id="dashboard-appointments-list" style="display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Injected appointment cards -->
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem;">
+              <button onclick="updateView('consultation-section')" class="btn btn-sm" style="flex: 1;"><i class="fa-solid fa-video"></i> Consultation Console</button>
+              <button onclick="updateView('scan-section')" class="btn btn-primary btn-sm" style="flex: 1;"><i class="fa-solid fa-microscope"></i> Start Scan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action & Recent Analysis Center -->
+        <div class="glass-card" style="margin-top: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <h3><i class="fa-solid fa-laptop-medical" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Recent AI Screenings</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">Browse and review your most recent reports.</p>
+            </div>
+            <button onclick="updateView('history-section')" class="btn btn-sm"><i class="fa-solid fa-timeline"></i> Full History</button>
+          </div>
+          <div class="grid-3" id="dash-recent-screenings-grid">
+            <!-- recent assessment cards go here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 1: SKIN SCANNER ================= -->
+      <section id="scan-section" class="view-section">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">AI Skin Analysis</h1>
+            <p class="view-subtitle">Capture or upload an image to start your visual screening assessment</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          
+          <!-- Left Column: Input Control -->
+          <div>
+            <!-- Consent Card -->
+            <div id="consent-card" class="glass-card">
+              <h3 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-shield-halved" style="color: var(--accent-cyan);"></i> Privacy & Consent</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.4;">
+                We require your explicit consent to analyze your image. All uploads are encrypted and processed securely. We never use your images for training models without permission. You can permanently delete your scan history at any time.
+              </p>
+              <label class="form-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="chk-user-consent" style="width: 16px; height: 16px;">
+                <span>I grant explicit consent to analyze my skin image.</span>
+              </label>
+            </div>
+
+            <!-- Image Capture / Selection Interface -->
+            <div class="glass-card">
+              <h3><i class="fa-solid fa-camera" style="margin-right: 0.5rem;"></i> Capture or Upload Image</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+                Select scan area, choose input, and capture.
+              </p>
+
+              <div class="form-group">
+                <label class="form-label" for="scan-body-area">Body Area to Scan</label>
+                <select id="scan-body-area" class="form-control">
+                  <option value="Face">Face (Forehead/Cheeks/Nose)</option>
+                  <option value="Neck">Neck</option>
+                  <option value="Chest">Chest (Pectorals/Sternum)</option>
+                  <option value="Scalp">Scalp / Hairline</option>
+                  <option value="Arms">Arms / Forearms</option>
+                  <option value="Legs">Legs / Thighs / Calves</option>
+                  <option value="Hands">Hands / Palms / Wrists</option>
+                  <option value="Back">Back / Torso</option>
+                  <option value="Feet">Feet (Soles/Toes)</option>
+                </select>
+              </div>
+
+              <!-- Simulator Scenario selector (Only active in simulation mode) -->
+              <div class="form-group" id="simulator-preset-group">
+                <label class="form-label" for="sim-preset-selector">Clinical Preset (Simulation Mode)</label>
+                <select id="sim-preset-selector" class="form-control">
+                  <option value="normal">Healthy / Normal Skin</option>
+                  <option value="acne">Acne Outbreak (Face)</option>
+                  <option value="mole">Suspicious Mole (Arm/Leg) - Triggers Alert</option>
+                  <option value="dryness">Dryness & Scalp Dandruff</option>
+                  <option value="rash">Confluent Spreading Rash - Triggers Alert</option>
+                </select>
+              </div>
+
+              <!-- Viewfinder Box -->
+              <div id="scan-viewfinder" class="viewfinder-container" style="margin-bottom: 1.5rem; display: none;">
+                <video id="webcam-video" autoplay playsinline class="viewfinder-video"></video>
+                <div class="viewfinder-overlay"></div>
+                <div class="viewfinder-guide"></div>
+                <div id="scan-laser-line" class="scanner-laser"></div>
+              </div>
+
+              <!-- Upload Preview Container -->
+              <div id="upload-preview-box" class="scanner-area" style="margin-bottom: 1.5rem;">
+                <i class="fa-solid fa-cloud-arrow-up scanner-icon" id="preview-icon"></i>
+                <div id="preview-text">
+                  <strong>Click to upload an image</strong><br>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Supports JPG, PNG, WEBP</span>
+                </div>
+                <img id="image-preview" src="#" alt="Preview" style="display: none; width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px;">
+                <input type="file" id="file-uploader" accept="image/*" style="display: none;" aria-label="Upload skin image">
+              </div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button id="btn-camera-toggle" class="btn" style="flex: 1;">
+                  <i class="fa-solid fa-video"></i> Start Camera
+                </button>
+                <button id="btn-capture" class="btn btn-primary" style="flex: 1; display: none;">
+                  <i class="fa-solid fa-circle-dot"></i> Capture Snapshot
+                </button>
+                <button id="btn-trigger-scan" class="btn btn-primary" style="flex: 1;" disabled>
+                  <i class="fa-solid fa-microscope"></i> Start AI Scan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Results & Highlights -->
+          <div>
+            <!-- Progress Screen (Loading) -->
+            <div id="scanning-progress-card" class="glass-card" style="display: none; text-align: center; padding: 4rem 2rem;">
+              <i class="fa-solid fa-spinner fa-spin" style="font-size: 3rem; color: var(--accent-cyan); margin-bottom: 1.5rem;"></i>
+              <h3>Scanning Skin Image...</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
+                DermaAI vision model is running pixel segmentation and boundary assessments. This may take a few seconds.
+              </p>
+            </div>
+
+            <!-- Scan Result dashboard -->
+            <div id="scan-results-card" class="glass-card" style="display: none;">
+              <!-- Urgent Medical Warning Banner -->
+              <div id="emergency-warning-banner" class="emergency-card" style="display: none;">
+                <i class="fa-solid fa-triangle-exclamation emergency-icon"></i>
+                <div>
+                  <h4 class="emergency-title">Emergency Alert</h4>
+                  <p class="emergency-text" id="emergency-warning-text"></p>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                <div>
+                  <h3 id="result-assessment-title">Analysis Results</h3>
+                  <span id="result-scan-date" style="font-size: 0.75rem; color: var(--text-muted);">Scanned on 2026-07-08</span>
+                </div>
+                <div class="score-circle-container">
+                  <svg class="score-svg" viewBox="0 0 100 100">
+                    <circle class="score-bg-ring" cx="50" cy="50" r="45"></circle>
+                    <circle id="result-score-ring" class="score-fill-ring" cx="50" cy="50" r="45"></circle>
+                  </svg>
+                  <span id="result-score-number" class="score-number">92</span>
+                </div>
+              </div>
+
+              <!-- Interactive highlights overlay -->
+              <div class="form-group" style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+                <div class="image-highlight-container" id="image-highlights-wrapper">
+                  <img id="result-main-image" src="" alt="Analyzed Skin" class="analyzed-image">
+                  <!-- Dynamic markers are inserted here by app.js -->
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Overall Clinical Assessment</label>
+                <p id="result-assessment-text" style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);"></p>
+              </div>
+
+              <!-- Before vs After Comparison slider -->
+              <div class="form-group" id="compare-slider-group" style="display: none;">
+                <label class="form-label">Before vs. After Comparison</label>
+                <div class="compare-container" id="compare-widget">
+                  <img id="compare-before-img" class="compare-img compare-before" src="" alt="Before">
+                  <div class="compare-img compare-after" id="compare-after-clip">
+                    <img id="compare-after-img" class="compare-after-img" src="" alt="After">
+                  </div>
+                  <div class="compare-handle" id="compare-handle-divider"></div>
+                  <input type="range" min="0" max="100" value="50" class="compare-slider-input" id="compare-range-input" aria-label="Before after slide compare">
+                  <span class="compare-label before">Previous</span>
+                  <span class="compare-label after">Current Scan</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Detected Characteristics</label>
+                <div style="max-height: 200px; overflow-y: auto; border: 1px solid var(--glass-border); border-radius: 8px;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;" id="results-table">
+                    <thead>
+                      <tr style="background: var(--bg-tertiary); color: var(--text-primary); border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 0.5rem 0.75rem;">Characteristic</th>
+                        <th style="padding: 0.5rem 0.75rem;">Severity</th>
+                        <th style="padding: 0.5rem 0.75rem;">Confidence</th>
+                      </tr>
+                    </thead>
+                    <tbody id="results-table-body">
+                      <!-- Dynamic rows will be inserted here -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label class="form-label" for="result-user-notes">Add Notes for History</label>
+                <textarea id="result-user-notes" class="form-control" rows="2" placeholder="e.g. Itching decreased today, applied hydrocortisone."></textarea>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button id="btn-save-scan" class="btn btn-primary" style="flex: 1;">
+                  <i class="fa-solid fa-floppy-disk"></i> Save Scan Report
+                </button>
+                <button id="btn-print-report" class="btn" style="flex: 1;">
+                  <i class="fa-solid fa-file-pdf"></i> Download PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty State placeholder -->
+            <div id="results-placeholder" class="glass-card" style="text-align: center; padding: 4rem 2rem; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 400px; border: 1px dashed var(--glass-border);">
+              <i class="fa-solid fa-microscope" style="font-size: 3rem; margin-bottom: 1.5rem;"></i>
+              <h3>Assessment Report</h3>
+              <p style="font-size: 0.85rem; max-width: 280px; margin-top: 0.5rem;">
+                Your detailed visual analysis report, severity parameters, routine modifiers, and PDF exports will appear here after scanning.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= SECTION 1B: MEDICAL REPORT ANALYZER ================= -->
+      <section id="report-section" class="view-section">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">AI Medical Report Analysis</h1>
+            <p class="view-subtitle">Upload blood test panels, imaging reports, or ECG transcripts to extract and translate medical values</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left Column: Input controls -->
+          <div>
+            <!-- Consent Card -->
+            <div id="report-consent-card" class="glass-card">
+              <h3 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-shield-halved" style="color: var(--accent-green);"></i> Privacy & Consent</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.4;">
+                We process your medical report file locally using standard browser integrations and secure cloud APIs. We do not store files or use report values for model training without your authorization.
+              </p>
+              <label class="form-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="chk-report-consent" style="width: 16px; height: 16px;">
+                <span>I consent to local OCR extraction and AI summary of this medical report.</span>
+              </label>
+            </div>
+
+            <!-- Upload Box -->
+            <div class="glass-card">
+              <h3><i class="fa-solid fa-file-arrow-up" style="margin-right: 0.5rem;"></i> Upload Report Document</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+                Select report category, select your file, and start analyzer.
+              </p>
+
+              <div class="form-group">
+                <label class="form-label" for="report-category">Report Category</label>
+                <select id="report-category" class="form-control">
+                  <option value="Blood Test">Blood Panel / Metabolic Report</option>
+                  <option value="Chest X-Ray">Chest X-Ray / Radiograph</option>
+                  <option value="Lumbar Spine MRI">MRI Spine / Orthopedics</option>
+                  <option value="ECG Transcript">ECG / Cardiac Rhythm</option>
+                  <option value="Laboratory Report">Other Laboratory Panel</option>
+                  <option value="Prescription">Doctor Prescription Image</option>
+                </select>
+              </div>
+
+              <!-- Preset Select (Simulation Mode) -->
+              <div class="form-group" id="report-preset-group">
+                <label class="form-label" for="report-preset-selector">Clinical Preset (Simulation Mode)</label>
+                <select id="report-preset-selector" class="form-control">
+                  <option value="blood">Blood Panel - High Cholesterol / Low Hemoglobin</option>
+                  <option value="xray">Chest X-Ray - Clear Lungs (Normal)</option>
+                  <option value="mri">Lumbar Spine MRI - Mild Disc Bulge (Moderate)</option>
+                </select>
+              </div>
+
+              <!-- File Uploader Viewbox -->
+              <div id="report-upload-box" class="scanner-area" style="margin-bottom: 1.5rem; padding: 2.5rem 1.5rem;">
+                <i class="fa-solid fa-file-pdf scanner-icon" id="report-preview-icon" style="color: var(--accent-green);"></i>
+                <div id="report-preview-text">
+                  <strong>Click to upload medical document</strong><br>
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">Supports PDF, PNG, JPG, TIFF up to 10MB</span>
+                </div>
+                <div id="report-file-name-display" style="display: none; font-weight: bold; color: var(--accent-green); margin-top: 0.5rem; font-size: 0.9rem;"></div>
+                <input type="file" id="report-file-uploader" accept=".pdf,image/*" style="display: none;" aria-label="Upload medical report">
+              </div>
+
+              <button id="btn-trigger-report-scan" class="btn btn-primary" style="width: 100%;" disabled>
+                <i class="fa-solid fa-stethoscope"></i> Start AI Report Analysis
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Results Details -->
+          <div>
+            <!-- Report progress loading -->
+            <div id="report-progress-card" class="glass-card" style="display: none; text-align: center; padding: 4rem 2rem;">
+              <i class="fa-solid fa-dna fa-spin" style="font-size: 3rem; color: var(--accent-green); margin-bottom: 1.5rem;"></i>
+              <h3>Extracting Report Data via OCR...</h3>
+              <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">
+                LifeGuard AI is reading text nodes, mapping laboratory reference boundaries, and organizing diagnostic summaries.
+              </p>
+            </div>
+
+            <!-- Report result dashboard -->
+            <div id="report-results-card" class="glass-card" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                <div>
+                  <h3 id="rep-result-title">Report Analysis</h3>
+                  <span id="rep-result-date" style="font-size: 0.75rem; color: var(--text-muted);">Uploaded on 2026-07-08</span>
+                </div>
+                <div class="score-circle-container" style="width: 80px; height: 80px;">
+                  <svg class="score-svg" viewBox="0 0 100 100">
+                    <circle class="score-bg-ring" cx="50" cy="50" r="45" stroke-width="10"></circle>
+                    <circle id="rep-score-ring" class="score-fill-ring" cx="50" cy="50" r="45" stroke-width="10"></circle>
+                  </svg>
+                  <span id="rep-score-number" class="score-number" style="font-size: 1.5rem;">78</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"><i class="fa-solid fa-file-medical"></i> Diagnostic Summary</label>
+                <p id="rep-summary-text" style="font-size: 0.88rem; line-height: 1.45; color: var(--text-secondary);"></p>
+              </div>
+
+              <!-- Extracted parameters list -->
+              <div class="form-group">
+                <label class="form-label"><i class="fa-solid fa-list"></i> Extracted Medical Values</label>
+                <div style="max-height: 250px; overflow-y: auto; border: 1px solid var(--glass-border); border-radius: 8px;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                    <thead>
+                      <tr style="background: var(--bg-tertiary); color: var(--text-primary); border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 0.5rem 0.75rem;">Marker / Test Name</th>
+                        <th style="padding: 0.5rem 0.75rem; text-align: right;">Result</th>
+                        <th style="padding: 0.5rem 0.75rem; text-align: center;">Reference</th>
+                        <th style="padding: 0.5rem 0.75rem; text-align: center;">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rep-table-body">
+                      <!-- dynamically populated rows -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Recommendation and Questions card -->
+              <div class="form-group" style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 8px; border: 1px solid var(--glass-border);">
+                <h4 style="font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--accent-cyan);"><i class="fa-solid fa-heart-circle-exclamation"></i> Follow-up Recommendations</h4>
+                <p id="rep-rec-text" style="font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); margin-bottom: 1rem;"></p>
+                
+                <h4 style="font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--accent-yellow);"><i class="fa-solid fa-circle-question"></i> Questions to Ask Your Doctor</h4>
+                <ul id="rep-questions-list" style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 1.2rem; line-height: 1.45;">
+                  <!-- bullet points -->
+                </ul>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button id="btn-save-report" class="btn btn-primary btn-sm" style="flex: 1;"><i class="fa-solid fa-floppy-disk"></i> Save to Timeline</button>
+                <button id="btn-print-report-rep" class="btn btn-sm" style="flex: 1;"><i class="fa-solid fa-print"></i> Print Summary</button>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="report-results-placeholder" class="glass-card" style="text-align: center; padding: 4rem 2rem; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; min-height: 400px; border: 1px dashed var(--glass-border);">
+              <i class="fa-solid fa-microchip" style="font-size: 3rem; margin-bottom: 1.5rem;"></i>
+              <h3>Report Analysis Summary</h3>
+              <p style="font-size: 0.85rem; max-width: 280px; margin-top: 0.5rem;">
+                Upload lab documents or select clinical simulation presets to view the simplified medical translation, reference flags, and customized physician questions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 2: SKIN HISTORY & PROGRESS ================= -->
+      <section id="history-section" class="view-section">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Skin History & Progress</h1>
+            <p class="view-subtitle">Monitor health score fluctuations and skin characteristics trends over time</p>
+          </div>
+        </div>
+
+        <!-- History Chart widget -->
+        <div class="glass-card">
+          <h3><i class="fa-solid fa-chart-line" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Skin Score Trend</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Plots your overall Skin Health Score against your historic scan intervals.
+          </p>
+          <div id="history-chart-wrapper" class="chart-container">
+            <!-- Dynamic SVG chart generated by JS goes here -->
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3><i class="fa-solid fa-list-check" style="margin-right: 0.5rem;"></i> Historic Logs</h3>
+            <button id="btn-clear-history" class="btn btn-danger btn-sm">
+              <i class="fa-solid fa-trash-can"></i> Delete All Scans
+            </button>
+          </div>
+          <div id="history-list-container" class="history-list">
+            <!-- Historic items are injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 3: SKINCARE ADVISOR ================= -->
+      <section id="advisor-section" class="view-section">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Personalized Skincare Advisor</h1>
+            <p class="view-subtitle">Recommended product regimens and lifestyle instructions based on your skin profile</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Daily Routine Panel -->
+          <div class="glass-card">
+            <h3><i class="fa-solid fa-calendar-day" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Daily Skincare Routine</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Follow this step-by-step product routine formulated for your latest skin characteristics.
+            </p>
+
+            <div style="margin-bottom: 1.5rem;">
+              <h4 style="color: var(--accent-cyan); margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.25rem;"><i class="fa-solid fa-sun"></i> Morning Regimen</h4>
+              <div id="morning-routine-box" class="routine-list">
+                <!-- Injected morning routine items -->
+              </div>
+            </div>
+
+            <div>
+              <h4 style="color: var(--accent-purple); margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.25rem;"><i class="fa-solid fa-moon"></i> Night Regimen</h4>
+              <div id="night-routine-box" class="routine-list">
+                <!-- Injected night routine items -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Lifestyle Advice Panel -->
+          <div class="glass-card">
+            <h3><i class="fa-solid fa-heart-pulse" style="color: var(--accent-green); margin-right: 0.5rem;"></i> Lifestyle & Health suggestions</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Habits and environmental adjustments to accelerate skin repair and cellular regeneration.
+            </p>
+            <ul id="lifestyle-suggestions-list" style="list-style: none; display: flex; flex-direction: column; gap: 1rem;">
+              <!-- Dynamic bullet elements -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Product Suggestions Panel -->
+        <div class="glass-card">
+          <h3><i class="fa-solid fa-prescription-bottle" style="color: var(--accent-yellow); margin-right: 0.5rem;"></i> Skincare Product recommendations</h3>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Over-the-counter formulations matched to your detected skin profile. Consult a dermatologist before using medicated solutions.
+          </p>
+          <div id="product-slider-wrapper" class="product-slider">
+            <!-- Dynamic product cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 4: DERMATOLOGIST CONSULTATION ================= -->
+      <section id="consultation-section" class="view-section">
+        <div class="view-header">
+          <div>
+            <h1 class="view-title">Dermatologist Consultation</h1>
+            <p class="view-subtitle">Consult virtual board-certified dermatologists, share screening reports, and receive prescriptions</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          
+          <!-- Left Column: Video stream / Appointment Scheduler -->
+          <div>
+            <!-- Video consultation interface -->
+            <div class="glass-card" style="padding: 1rem;">
+              <div class="video-call-box">
+                <!-- Simulated feed -->
+                <div id="doctor-placeholder-graphic" style="width: 100%; height: 100%; background: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;">
+                  <i class="fa-solid fa-user-doctor" style="font-size: 4rem; color: var(--text-muted);"></i>
+                  <span style="color: var(--text-secondary); font-size: 0.9rem;">Video consultation offline</span>
+                </div>
+                
+                <img id="doctor-video-feed" class="doc-stream" src="" alt="Doctor video" style="display: none; object-fit: cover;">
+                
+                <!-- User viewport thumbnail -->
+                <div class="user-thumbnail-stream" id="user-thumbnail-box" style="display: none;">
+                  <video id="user-video-thumbnail" autoplay playsinline></video>
+                </div>
+
+                <div class="call-overlay-text" id="video-call-status-overlay" style="display: none;">
+                  <span class="blink-dot"></span>
+                  <span>Simulated Call Live - Dr. Sarah Adams</span>
+                </div>
+
+                <!-- Call Control Buttons -->
+                <div class="call-controls" id="video-call-controls-bar" style="display: none;">
+                  <button id="btn-call-share-report" class="btn btn-sm" title="Share latest scan report with doctor">
+                    <i class="fa-solid fa-share-nodes"></i> Share Report
+                  </button>
+                  <button id="btn-call-share-image" class="btn btn-sm" title="Share scan image">
+                    <i class="fa-solid fa-image"></i> Share Image
+                  </button>
+                  <button id="btn-call-prescribe" class="btn btn-sm btn-primary" title="View Prescription">
+                    <i class="fa-solid fa-file-prescription"></i> Prescription
+                  </button>
+                  <button id="btn-call-hangup" class="btn btn-danger btn-sm" title="End video consultation">
+                    <i class="fa-solid fa-phone-slash"></i> Hang Up
+                  </button>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem; margin-top: 1rem;">
+                <button id="btn-start-consultation-call" class="btn btn-primary" style="flex: 1;">
+                  <i class="fa-solid fa-video"></i> Start Video Consultation
+                </button>
+              </div>
+            </div>
+
+            <!-- Booking scheduler -->
+            <div class="glass-card">
+              <h3><i class="fa-solid fa-calendar-check" style="margin-right: 0.5rem;"></i> Book Live Appointment</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+                Schedule in-person or telehealth slots with a clinical dermatologist.
+              </p>
+              
+              <div class="form-group">
+                <label class="form-label" for="booking-date">Consultation Date</label>
+                <input type="date" id="booking-date" class="form-control" value="2026-07-09">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-slot">Available Slots</label>
+                <select id="booking-slot" class="form-control">
+                  <option value="1">09:00 AM - Dr. Sarah Adams (Telehealth)</option>
+                  <option value="2">10:30 AM - Dr. Sarah Adams (Telehealth)</option>
+                  <option value="3">02:00 PM - Dr. David Vance (In-clinic)</option>
+                  <option value="4">04:15 PM - Dr. Sarah Adams (Telehealth)</option>
+                </select>
+              </div>
+
+              <button id="btn-book-appointment" class="btn btn-primary" style="width: 100%;">
+                <i class="fa-solid fa-check"></i> Book Selected Appointment
+              </button>
+            </div>
+
+            <!-- Emergency Card with GPS & Hospital navigation -->
+            <div class="glass-card emergency-response-card" id="consultation-emergency-card" style="margin-top: 1.5rem;">
+              <div style="display: flex; gap: 1rem; align-items: flex-start; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 2.2rem; color: var(--accent-red); filter: drop-shadow(0 0 8px rgba(var(--accent-red-rgb), 0.5));"></i>
+                <div style="flex: 1;">
+                  <h4 style="color: var(--accent-red); font-size: 1.1rem; font-weight: 700;">Emergency Response Hub</h4>
+                  <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; margin-top: 0.25rem;">
+                    If symptoms indicate an acute allergic reaction, rapid swelling, or severe infection, click below to initiate immediate emergency contacts or locate critical care.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Action buttons -->
+              <div style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem;">
+                <a href="tel:911" id="btn-emergency-call" class="btn btn-danger btn-sm" style="flex: 1; font-weight: bold;">
+                  <i class="fa-solid fa-phone-flip"></i> CALL EMERGENCY (911)
+                </a>
+                <button id="btn-alert-family" class="btn btn-sm" style="flex: 1; color: var(--accent-yellow); border-color: rgba(var(--accent-yellow-rgb), 0.3); background: rgba(var(--accent-yellow-rgb), 0.1);">
+                  <i class="fa-solid fa-bell"></i> Alert Family Contacts
+                </button>
+              </div>
+
+              <div id="emergency-alert-sent" style="display: none; background: rgba(var(--accent-green-rgb), 0.15); border: 1px solid var(--accent-green); padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; margin-bottom: 1rem; text-align: center; color: var(--accent-green);">
+                <i class="fa-solid fa-circle-check"></i> Emergency notification dispatched to your family contacts with GPS coordinates!
+              </div>
+
+              <!-- Hospital Finder and simulated Map -->
+              <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                <!-- Hospital List -->
+                <div>
+                  <h4 style="font-size: 0.9rem; margin-bottom: 0.75rem;"><i class="fa-solid fa-hospital-user" style="color: var(--accent-cyan);"></i> Nearest Emergency Care</h4>
+                  <div id="hospitals-list" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 220px; overflow-y: auto; padding-right: 0.25rem;">
+                    <!-- Injected list of hospitals -->
+                  </div>
+                </div>
+
+                <!-- Simulated Map -->
+                <div>
+                  <h4 style="font-size: 0.9rem; margin-bottom: 0.75rem;"><i class="fa-solid fa-map-location-dot" style="color: var(--accent-purple);"></i> GPS Routing Live</h4>
+                  <div class="simulated-map-container" style="position: relative; width: 100%; height: 160px; background: #121824; border: 1px solid var(--glass-border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
+                    
+                    <!-- SVG map lines and pins -->
+                    <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                      <!-- Grid lines -->
+                      <line x1="0" y1="40" x2="300" y2="40" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                      <line x1="0" y1="80" x2="300" y2="80" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                      <line x1="0" y1="120" x2="300" y2="120" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                      <line x1="60" y1="0" x2="60" y2="160" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                      <line x1="120" y1="0" x2="120" y2="160" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                      <line x1="180" y1="0" x2="180" y2="160" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                      
+                      <!-- GPS route path -->
+                      <path id="gps-route-line" d="M 60 110 L 150 110 L 150 50 L 220 50" fill="none" stroke="var(--accent-cyan)" stroke-width="3" stroke-dasharray="6" stroke-linecap="round" style="display: none; animation: routeFlow 2s infinite linear; z-index: 2;" />
+                      
+                      <!-- Pins -->
+                      <!-- User pin -->
+                      <circle cx="60" cy="110" r="5" fill="var(--accent-cyan)" style="z-index: 3; filter: drop-shadow(0 0 4px var(--accent-cyan));" />
+                      <!-- Hospital pin -->
+                      <g id="hosp-map-pin" style="display: none;">
+                        <circle cx="220" cy="50" r="6" fill="var(--accent-red)" style="z-index: 3; filter: drop-shadow(0 0 6px var(--accent-red));" />
+                        <path d="M 220 40 L 220 50 M 215 45 L 225 45" stroke="#fff" stroke-width="2" />
+                      </g>
+                    </svg>
+
+                    <!-- Directions Overlay box -->
+                    <div style="z-index: 5; padding: 0.5rem; background: rgba(8, 12, 20, 0.85); font-size: 0.75rem; border-bottom: 1px solid var(--glass-border); line-height: 1.3;">
+                      <span style="font-weight: bold; color: var(--accent-cyan);"><i class="fa-solid fa-diamond-turn-right"></i> Navigation:</span>
+                      <span id="gps-navigation-text">Select a hospital to start routing.</span>
+                    </div>
+
+                    <!-- Compass coordinates footer -->
+                    <div style="z-index: 5; padding: 0.25rem 0.5rem; background: rgba(0,0,0,0.4); font-size: 0.65rem; color: var(--text-muted); font-family: monospace; display: flex; justify-content: space-between;">
+                      <span id="gps-latitude-txt">LAT: 12.9716° N</span>
+                      <span id="gps-longitude-txt">LNG: 79.1588° E</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Chat -->
+          <div>
+            <div class="glass-card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; min-height: 480px;">
+              <div>
+                <h3><i class="fa-solid fa-comments" style="color: var(--accent-cyan); margin-right: 0.5rem;"></i> Consultation Chat</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                  Chat with our clinical team. Ask questions regarding your routine ingredients or scan results.
+                </p>
+              </div>
+
+              <div class="chat-window">
+                <div class="chat-messages" id="chat-messages-container">
+                  <!-- Chat messages injected -->
+                </div>
+                <div class="chat-input-bar">
+                  <input type="text" id="chat-user-input" placeholder="Type your question about rashes, acne, prescriptions..." aria-label="Chat input message">
+                  <button id="btn-chat-send" class="chat-send-btn" aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= MODAL: SETTINGS & API CONFIG ================= -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">API Settings</h3>
+        <button id="btn-settings-close" class="modal-close" aria-label="Close settings"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-bottom: 1rem;">
+          <input type="checkbox" id="chk-toggle-live-gemini" style="width: 18px; height: 18px;">
+          <strong>Enable Live Gemini Vision Scans</strong>
+        </label>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.45;">
+          By default, DermaAI runs in **Simulation Mode** using high-fidelity test presets. By toggling this option and entering your **Gemini API Key**, the application will upload actual image binary pixels to the Gemini API (`gemini-2.5-flash`) for real-time visual analysis.
+        </p>
+      </div>
+
+      <div class="form-group" id="gemini-key-group" style="display: none;">
+        <label class="form-label" for="gemini-api-key">Gemini API Key</label>
+        <input type="password" id="gemini-api-key" class="form-control" placeholder="Enter AIzaSy... key">
+        <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem; display: block;">
+          Your key remains local in your browser storage and is never uploaded elsewhere.
+        </span>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 2rem;">
+        <button id="btn-settings-cancel" class="btn">Cancel</button>
+        <button id="btn-settings-save" class="btn btn-primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: DIGITAL PRESCRIPTION ================= -->
+  <div id="prescription-modal" class="modal-backdrop">
+    <div class="modal-content" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-file-prescription" style="color: var(--accent-cyan);"></i> Digital Prescription</h3>
+        <button id="btn-prescription-close" class="modal-close" aria-label="Close prescription"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div style="border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 8px; background: rgba(0,0,0,0.2); font-family: monospace; font-size: 0.85rem; line-height: 1.5;">
+        <div style="text-align: center; border-bottom: 1px double var(--glass-border); padding-bottom: 1rem; margin-bottom: 1rem;">
+          <strong style="font-size: 1.1rem;">DERMAAI CLINICAL CONSULT</strong><br>
+          <span>Dr. Sarah Adams, MD (Dermatology)</span><br>
+          <span>Lic: #DE-98740283</span>
+        </div>
+        <p><strong>DATE:</strong> 2026-07-08</p>
+        <p><strong>PATIENT:</strong> Virtual User</p>
+        <p><strong>DIAGNOSIS ASSIGNED:</strong> <span id="presc-diagnosis">Skin Irritation / Flare</span></p>
+        <div style="border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); padding: 1rem 0; margin: 1rem 0;">
+          <span style="font-size: 1.3rem; font-weight: bold;">Rx</span>
+          <div style="padding-left: 1.5rem;" id="presc-medication">
+            <strong>Hydrocortisone 1% Topical Cream</strong><br>
+            <span>Disp: 1 tube (30g)</span><br>
+            <span>Sig: Apply thin layer to affected skin area twice daily for 5-7 days. Avoid eyes.</span>
+          </div>
+        </div>
+        <div style="text-align: right; margin-top: 2rem;">
+          <span>Electronically Signed</span><br>
+          <strong>Dr. S. Adams, MD</strong>
+        </div>
+      </div>
+      <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; line-height: 1.4; text-align: center;">
+        *This is a simulated digital prescription for demo and screening workflows. Treat all medications accordingly.
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PRINTABLE REPORT ================= -->
+  <div id="print-report-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Clinical Screening Report</h3>
+        <div style="display: flex; gap: 0.5rem;">
+          <button id="btn-trigger-print" class="btn btn-primary btn-sm"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+          <button id="btn-report-close" class="modal-close" aria-label="Close report"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      
+      <div id="report-print-area">
+        <div class="report-header">
+          <div>
+            <h2 style="font-weight: 800; font-size: 1.6rem; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-heart-pulse"></i> LifeGuard AI Health Assessment
+            </h2>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">Automated Vision Screening System</span>
+          </div>
+          <div style="text-align: right;">
+            <p><strong>Report ID:</strong> <span id="report-id-text">R-837428</span></p>
+            <p><strong>Scan Date:</strong> <span id="report-date-text">2026-07-08</span></p>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <div>
+            <img id="report-image" src="" alt="Report scan" style="width: 100%; border-radius: 8px; border: 1px solid var(--glass-border); object-fit: contain;">
+            <div style="margin-top: 1rem; text-align: center;">
+              <span style="font-size: 0.8rem; color: var(--text-secondary);">Body Region:</span>
+              <strong id="report-body-area">Face</strong>
+            </div>
+            <div class="glass-card" style="margin-top: 1rem; text-align: center; padding: 1rem;">
+              <span style="font-size: 0.85rem; color: var(--text-secondary);">Skin Health Score</span>
+              <h1 id="report-score" style="font-size: 3rem; font-weight: 800; color: var(--accent-cyan); margin-top: 0.25rem;">92</h1>
+              <span id="report-severity" style="font-size: 0.85rem; font-weight: 700;">Mild Severity</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+              <h4 class="report-label-title" id="report-label-title">Clinical Visual Findings</h4>
+              <p id="report-assessment-summary" style="font-size: 0.9rem; line-height: 1.5; color: var(--text-secondary);"></p>
+            </div>
+
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+              <h4 class="report-label-title">Detected Characteristics</h4>
+              <div id="report-findings-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <!-- dynamic tags -->
+              </div>
+            </div>
+
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+              <h4 class="report-label-title">Skincare Ingredients Routine</h4>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <h5 style="color: var(--accent-cyan); margin-bottom: 0.5rem;">Morning (AM)</h5>
+                  <ul id="report-am-list" class="report-list-items">
+                    <!-- injected -->
+                  </ul>
+                </div>
+                <div>
+                  <h5 style="color: var(--accent-purple); margin-bottom: 0.5rem;">Night (PM)</h5>
+                  <ul id="report-pm-list" class="report-list-items">
+                    <!-- injected -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="margin-bottom: 1.5rem;">
+              <h4 class="report-label-title">Lifestyle Modifications</h4>
+              <ul id="report-lifestyle-list" class="report-list-items">
+                <!-- injected -->
+              </ul>
+            </div>
+
+            <div class="glass-card" id="report-referral-block" style="display: none; border-left: 4px solid var(--accent-yellow);">
+              <h4 class="report-label-title" style="color: var(--accent-yellow);">Dermatologist Referral Recommendation</h4>
+              <p id="report-referral-reason" style="font-size: 0.85rem; line-height: 1.4; color: var(--text-secondary);"></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid var(--glass-border); padding-top: 1.5rem; margin-top: 2rem; font-size: 0.75rem; color: var(--text-muted); line-height: 1.5;">
+          <p><strong>Disclaimer of Liability:</strong> This report is generated by a computer vision model that analyzes color variations, contrast matrices, and texture parameters. It is NOT a clinical diagnosis, histopathological assessment, or medical evaluation. It is provided for screening and educational purposes. Under no circumstances should the patient adjust, stop, or initiate clinical prescription regimens without consulting a board-certified physician.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FLOATING AI VOICE ASSISTANT ================= -->
+  <button id="btn-voice-assistant-trigger" class="voice-assistant-fab" title="Activate Voice Assistant" aria-label="Voice Assistant">
+    <i class="fa-solid fa-microphone"></i>
+  </button>
+
+  <div id="voice-assistant-panel" class="voice-panel-container">
+    <div class="voice-panel-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <div class="voice-indicator-dot" id="voice-status-indicator"></div>
+        <strong>Voice Health Assistant</strong>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <select id="voice-lang-select" class="form-control" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; width: auto; height: auto; background: rgba(0,0,0,0.3);">
+          <option value="en-US">EN (English)</option>
+          <option value="es-ES">ES (Español)</option>
+          <option value="fr-FR">FR (Français)</option>
+          <option value="de-DE">DE (Deutsch)</option>
+        </select>
+        <button id="btn-voice-mute" class="btn-icon" style="width: 28px; height: 28px; font-size: 0.75rem;" title="Mute/Unmute Speech Output">
+          <i class="fa-solid fa-volume-high" id="voice-mute-icon"></i>
+        </button>
+        <button id="btn-voice-close" class="modal-close" style="font-size: 0.9rem;" aria-label="Close voice assistant"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- Transcript Box -->
+    <div class="voice-transcript-box" id="voice-transcripts">
+      <div class="voice-bubble assistant">Hello, I am your LifeGuard AI Voice Assistant. Speak naturally to ask about skin concerns, medication reminders, or analyze reports.</div>
+    </div>
+
+    <!-- Active listening visualizer -->
+    <div class="voice-visualizer-bar" id="voice-waves-visualizer" style="display: none;">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <!-- Controls footer -->
+    <div class="voice-panel-footer">
+      <button id="btn-voice-mic-active" class="btn btn-primary btn-sm" style="width: 100%; border-radius: 20px;">
+        <i class="fa-solid fa-microphone" style="margin-right: 0.25rem;"></i> Tap to Speak
+      </button>
+    </div>
+  </div>
+
+  <script src="mockData.js"></script>
+  <script src="geminiApi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
